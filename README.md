@@ -16,6 +16,13 @@ Debian 13 (trixie) + XFCE 桌面重装后的一键初始化脚本集合（组件
 | `init-system.sh` | 向后兼容 shim，转发到 `init.sh`。 |
 | `claude/CLAUDE.md` | 全局 Claude 协作约定（唯一真相源）；`claude-md` 组件 copy 到 `~/.claude/CLAUDE.md`。 |
 
+## 目录职责（charter）
+
+- `components/NN-*.sh`：**安装单元**，由 `init.sh` 编排（有 ID/TYPE/ORDER/DESC）。
+- `components/helpers/`：**组件私有助手**（被某组件调用、也可单独跑），非递归 glob 不被当组件。
+- `scripts/`：**装后运维/修复脚本**，手动跑、非安装流程（如 clash fake-ip 修复）。
+- `lib/`：共享库（SSOT）；`profiles/`：安装组合；根目录 `.sh`：入口/兼容 shim。
+
 ## 用法
 
 ```bash
