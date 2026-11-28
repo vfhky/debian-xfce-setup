@@ -39,14 +39,7 @@
 - `.openidea/` `.idea/` `.vscode/` `.cursor/` 等已在 `.gitignore`；**不要** `git add -f` 强行加入。
 - 运行产物 `logs/`、`.superpowers/` 同理不入库。
 
-## 六、提交署名
-
-- 每个提交信息结尾追加一行：
-  ```
-  Co-Authored-By: Claude Code <noreply@anthropic.com>
-  ```
-
-## 七、分支与对外操作
+## 六、分支与对外操作
 
 - `main` 始终保持**测试通过、可复现**。
 - **推送 / 合并 / 改写历史（force-push）/ 删除远端**等对外或不可逆操作，**先与业主确认**再做。
