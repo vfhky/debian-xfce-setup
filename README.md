@@ -14,6 +14,7 @@ Debian 13 (trixie) + XFCE 桌面重装后的一键初始化脚本集合（组件
 | `profiles/*.conf` | 组件组合清单（`desktop` / `minimal`）。 |
 | `init-nvidia-driver.sh` | 闭源 NVIDIA 驱动安装（由 `50-nvidia` 组件调用，也可单独跑）。 |
 | `init-system.sh` | 向后兼容 shim，转发到 `init.sh`。 |
+| `claude/CLAUDE.md` | 全局 Claude 协作约定（唯一真相源）；`claude-md` 组件 copy 到 `~/.claude/CLAUDE.md`。 |
 
 ## 用法
 
@@ -23,6 +24,7 @@ sudo bash init.sh --dry-run                  # 预演全部（不联网、不改
 sudo bash init.sh                            # 按文件名顺序跑全部
 sudo bash init.sh chrome obsidian nvidia     # 只跑指定组件（自由组合，按给出顺序）
 sudo bash init.sh --profile desktop          # 跑 profile 里列的组件
+sudo bash init.sh claude-md                  # 部署全局 ~/.claude/CLAUDE.md（新机初始化用）
 bash components/30-obsidian.sh --dry-run     # 单独跑/调试某个组件
 ```
 
