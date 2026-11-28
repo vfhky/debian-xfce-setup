@@ -23,7 +23,7 @@ apt install git gh curl wget vim ripgrep \
 
 ## C. 本地 .deb 包安装（多数装入 /opt）
 
-> 重装时用 `init.sh`（组件化）可**自动联网下载安装**：开源应用一律**优先从 GitHub 最新 .deb** 安装（NyaTerm/清风输入法/Git-Tree/NoteGen/Obsidian/RustDesk/Clash，组件 `30/31/32/42/43/44/45`）；Chrome/Sublime/Tailscale 走官方 apt 源（`20/21/22`）；微信/QQ 为闭源、内置官方直链（`40/41`，可同名 `*_URL` 覆盖）。详见 `README.md`。
+> 重装时用 `init.sh`（组件化）可**自动联网下载安装**：开源应用一律**优先从 GitHub 最新 .deb** 安装（NyaTerm/清风输入法/SourceGit/NoteGen/Obsidian/RustDesk/Clash，组件 `30/31/32/42/43/44/45`）；Chrome/Sublime/Tailscale 走官方 apt 源（`20/21/22`）；微信/QQ 为闭源、内置官方直链（`40/41`，可同名 `*_URL` 覆盖）。详见 `README.md`。
 
 | 软件 | 当前版本 | 安装路径 | .deb 来源 |
 |---|---|---|---|
@@ -37,7 +37,7 @@ apt install git gh curl wget vim ripgrep \
 | Clash Verge | 2.5.10 | (系统) | Ventoy/soft/Clash.Verge_2.5.10_amd64.deb |
 | WindInput 清风输入法 | 0.133.0 | (系统) | GitHub huanfeng/WindInput（组件取最新 .deb） |
 | MisterDownloadManager | 0.5.2 | /usr/bin/misterdownloadmanager | ~/桌面/MisterDownloadManager-0.5.2-linux-x86_64.deb |
-| Git-Tree | 3.0.6 | (系统) | ~/桌面/Git-Tree_3.0.6_amd64.deb |
+| SourceGit | 2026.24 | (系统) | GitHub sourcegit-org/sourcegit（组件取最新 .deb） |
 | Google Chrome | 155 | /opt/google | 见 A（有 apt 仓库，优先用仓库） |
 
 安装方式：`sudo apt install ./xxx.deb`（apt 会自动解决依赖）。

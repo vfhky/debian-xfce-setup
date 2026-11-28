@@ -14,7 +14,7 @@ for f in lib/common.sh init.sh components/*.sh; do bash -n "$f"; asrt "syntax $f
 # --list lists every component id
 out=$(bash init.sh --list 2>&1); asrt "list exit 0" $?
 for id in sourcelist apt-base chrome sublime tailscale obsidian rustdesk clash-verge \
-          wechat qq windinput nyaterm git-tree nvidia user-tools sdkm input-method telegram; do
+          wechat qq windinput nyaterm sourcegit nvidia user-tools sdkm input-method telegram; do
   has "$out" "$id"; asrt "list shows $id" $?
 done
 

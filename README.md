@@ -33,8 +33,8 @@ bash components/30-obsidian.sh --dry-run     # 单独跑/调试某个组件
 ## 组件来源类型
 
 - `apt` / `apt_repo`：官方 Debian 源或第三方 apt 仓库（Chrome / Sublime / Tailscale，自包含加源 + update + 装）。
-- `github`：自动取 GitHub 最新 `.deb`（Obsidian / RustDesk / Clash Verge，走 `github.com` 避开 api 限流）。
-- `url`：官方直链；组件顶部 `URL="${XXX_URL:-}"` 填一次即自动下载，留空则 ⊘ 跳过（微信 / QQ / 问剑 / NyaTerm / Git-Tree 等内部/无稳定公开源，**不臆造 URL**）。
+- `github`：自动取 GitHub 最新 `.deb`（Obsidian / RustDesk / Clash Verge / SourceGit，走 `github.com` 避开 api 限流）。
+- `url`：官方直链；组件顶部 `URL="${XXX_URL:-}"` 填一次即自动下载，留空则 ⊘ 跳过（微信 / QQ / 问剑 / NyaTerm 等内部/无稳定公开源，**不臆造 URL**）。
 - `script`：自定义逻辑（nvidia 包装 / uv-claude / sdkm / 输入法 / Telegram 备份恢复）。
 
 可选离线：把 `.deb` 放进 `PKG_DIR`（默认 `~/reinstall-pkgs`），`install_deb` 本地优先、不下载。
