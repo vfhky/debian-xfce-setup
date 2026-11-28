@@ -12,7 +12,7 @@ Debian 13 (trixie) + XFCE 桌面重装后的一键初始化脚本集合（组件
 | `lib/common.sh` | 共享库：日志 / dry-run / 安装器（`install_deb` 本地优先、`gh_latest_deb`、apt 仓库助手）+ 组件契约 `component_main`。 |
 | `components/NN-name.sh` | 每个软件一个组件（`NN-` 定序，`name` 即选择 id）。 |
 | `profiles/*.conf` | 组件组合清单（`desktop` / `minimal`）。 |
-| `init-nvidia-driver.sh` | 闭源 NVIDIA 驱动安装（由 `50-nvidia` 组件调用，也可单独跑）。 |
+| `components/helpers/init-nvidia-driver.sh` | 闭源 NVIDIA 驱动安装（由 `50-nvidia` 组件调用，也可单独跑）。 |
 | `init-system.sh` | 向后兼容 shim，转发到 `init.sh`。 |
 | `claude/CLAUDE.md` | 全局 Claude 协作约定（唯一真相源）；`claude-md` 组件 copy 到 `~/.claude/CLAUDE.md`。 |
 
@@ -43,15 +43,15 @@ bash components/30-obsidian.sh --dry-run     # 单独跑/调试某个组件
 
 在 `components/` 丢一个 `NN-<name>.sh`（照抄任一现有组件的 `ID/TYPE/ORDER/DESC` + `body()` + 守卫结构），`init.sh` 自动发现，无需改主脚本。
 
-## init-nvidia-driver.sh 说明
+## components/helpers/init-nvidia-driver.sh 说明
 
 **背景**：nouveau 在较新的 NVIDIA 显卡（如 Ada / RTX 40 系）上不稳定，X server 容易在 Mesa glamor 路径段错误，导致桌面崩溃、被踢回登录界面；且 nouveau 不支持 CUDA。闭源驱动同时解决稳定性与算力。
 
 **脚本做的事**：检测 Secure Boot → 给 apt 源补 `contrib non-free`（自动备份，兼容两种格式）→ `apt-get update` → 装 `linux-headers-$(uname -r)` → 装 `nvidia-driver`（DKMS 编译）→ `update-initramfs` + 校验。
 
 ```bash
-sudo bash init-nvidia-driver.sh --dry-run   # 预演
-sudo bash init-nvidia-driver.sh             # 安装
+sudo bash components/helpers/init-nvidia-driver.sh --dry-run   # 预演
+sudo bash components/helpers/init-nvidia-driver.sh             # 安装
 sudo reboot                                 # 重启生效
 ```
 

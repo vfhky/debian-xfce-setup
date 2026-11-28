@@ -62,7 +62,7 @@ apt install git gh curl wget vim ripgrep \
 
 ## F. GPU 驱动
 
-- **nvidia-driver 550.163.01**（闭源，CUDA/NVENC）→ 直接用本仓库 `init-nvidia-driver.sh` 一键装。
+- **nvidia-driver 550.163.01**（闭源，CUDA/NVENC）→ 直接用本仓库 `components/helpers/init-nvidia-driver.sh` 一键装。
 
 ## G. 本机未安装 / 未使用
 
@@ -71,7 +71,7 @@ apt install git gh curl wget vim ripgrep \
 
 ## 重装建议顺序
 
-1. 装系统（XFCE + 中文）→ 2. `init-nvidia-driver.sh`（GPU 驱动）→ 3. `init-system.sh` 一键跑完（第三方源 + B 组 apt + 自动下载 C 组应用 + uv/claude）→
+1. 装系统（XFCE + 中文）→ 2. `components/helpers/init-nvidia-driver.sh`（GPU 驱动）→ 3. `init-system.sh` 一键跑完（第三方源 + B 组 apt + 自动下载 C 组应用 + uv/claude）→
 4.（可选）在 `DEB_URL` 补内部应用直链后重跑 → 5. sdkm 装 Node/Go → 6. 输入法（fcitx5 + WindInput）→ 7. 恢复数据与配置。
 
 > ⚠️ 自动下载需联网；**开源应用一律从 GitHub 取最新 .deb**；Chrome/Sublime/Tailscale 走官方 apt 源（GitHub 无官方 .deb）；仅微信/QQ 为闭源、无“最新”永久直链（URL 需手动 bump，可用 `WECHAT_URL`/`QQ_URL` 覆盖）。无网或闭源应用建议在 `~/桌面`、Ventoy U 盘 `/soft` 留底 `.deb`（`/data`、`~` 非独立分区会被清空），重装后从备份恢复。

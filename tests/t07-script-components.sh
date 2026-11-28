@@ -13,7 +13,7 @@ for c in $comps; do bash -n "components/$c.sh"; asrt "$c syntax" $?; done
 # 50-nvidia forwards --dry-run (root-free: dry-run only prints the invocation)
 out=$(DRY_RUN=1 bash components/50-nvidia.sh 2>&1); rc=$?
 asrt "nvidia exit 0" $([ "$rc" = 0 ]; echo $?)
-has "$out" "init-nvidia-driver.sh --dry-run"; asrt "nvidia forwards --dry-run" $?
+has "$out" "components/helpers/init-nvidia-driver.sh --dry-run"; asrt "nvidia forwards --dry-run (new path)" $?
 
 # the rest: run in dry-run, exit 0, emit result line
 for c in 60-user-tools 61-sdkm 70-input-method 90-telegram; do

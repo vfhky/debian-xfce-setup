@@ -4,8 +4,8 @@
 # 用途：全新安装 Debian 13 (trixie) 后，一键把显示驱动从开源 nouveau 切换到
 #       闭源 nvidia-driver，解锁 CUDA / NVENC / NVDEC（AI 创作、本地 AI、视频硬编）。
 # 用法：
-#   sudo bash init-nvidia-driver.sh              # 正式安装（装完需重启才生效）
-#   sudo bash init-nvidia-driver.sh --dry-run    # 只预演，不安装驱动
+#   sudo bash components/helpers/init-nvidia-driver.sh              # 正式安装（装完需重启才生效）
+#   sudo bash components/helpers/init-nvidia-driver.sh --dry-run    # 只预演，不安装驱动
 # 特性：幂等（可重复运行）；自动备份 /etc/apt 源文件；兼容 sources.list 与 deb822。
 # =============================================================================
 set -uo pipefail

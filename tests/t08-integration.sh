@@ -34,4 +34,10 @@ has "$out" "__RESULT__|input-method|"; asrt "desktop includes last id (input-met
 a=$(bash init-system.sh --dry-run 2>&1 | grep -E '^__RESULT__\|' | cut -d'|' -f2,3 | sort)
 b=$(bash init.sh       --dry-run 2>&1 | grep -E '^__RESULT__\|' | cut -d'|' -f2,3 | sort)
 asrt "shim parity with init.sh" $([ "$a" = "$b" ]; echo $?)
+
+# helper 已迁入 components/helpers/，且不被 --list 当组件
+[ -f components/helpers/init-nvidia-driver.sh ]; asrt "helper at components/helpers" $?
+[ ! -f init-nvidia-driver.sh ]; asrt "old root helper removed" $?
+bash -n components/helpers/init-nvidia-driver.sh; asrt "helper syntax" $?
+out=$(bash init.sh --list 2>&1); hasnt "$out" "init-nvidia-driver"; asrt "helper NOT listed as component" $?
 exit "$fail"
