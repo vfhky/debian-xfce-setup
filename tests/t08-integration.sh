@@ -39,5 +39,6 @@ asrt "shim parity with init.sh" $([ "$a" = "$b" ]; echo $?)
 [ -f components/helpers/init-nvidia-driver.sh ]; asrt "helper at components/helpers" $?
 [ ! -f init-nvidia-driver.sh ]; asrt "old root helper removed" $?
 bash -n components/helpers/init-nvidia-driver.sh; asrt "helper syntax" $?
+# 前向守卫：守护「组件发现为非递归 glob」不变量（回退移动本身由上面三条 + t07 钉住）
 out=$(bash init.sh --list 2>&1); hasnt "$out" "init-nvidia-driver"; asrt "helper NOT listed as component" $?
 exit "$fail"

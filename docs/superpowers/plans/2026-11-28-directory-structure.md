@@ -19,7 +19,7 @@
 
 ## Review Focus
 
-- 移动后 helper 仍可独立运行：`sudo bash components/helpers/init-nvidia-driver.sh --dry-run` 零副作用、退出 0 → Task 1 断言。
+- 移动后 helper 仍可独立运行：由 `bash -n`（语法）+ 自包含性（无相对路径 / 不 source 其他文件）保证；helper 的 `--dry-run` 需 root 且会改 apt 源，并非零副作用，故不在自动化测试内真跑 → Task 1 用 `bash -n` 断言。
 - `init.sh --list` 不得把 helper 当组件列出（glob 若被改成递归会回归）→ Task 1 `hasnt init-nvidia-driver`。
 - `50-nvidia` dry-run 必须转发到**新路径**而非残留根路径 → Task 1 断言新路径子串。
 - 活文件里不得残留旧根路径 `REPO_ROOT/init-nvidia-driver.sh` / README 旧路径 → Task 1 grep 断言。
@@ -107,8 +107,8 @@ git commit -m "refactor(components): 迁入 components/helpers/，根目录只�
 
 - [ ] **Step 2: 校验无残留旧路径**
 
-Run: `grep -rn 'REPO_ROOT/init-nvidia-driver\|^| .init-nvidia-driver' --include='*.sh' --include='*.md' .`
-Expected: 无输出（活文件已全部指向新路径；历史 docs 不计）
+Run: `grep -rn 'REPO_ROOT/init-nvidia-driver\|^| .init-nvidia-driver' --include='*.sh' --include='*.md' --exclude-dir=docs .`
+Expected: 无输出（活文件已全部指向新路径；历史 docs 与 plan 自身都在 docs/ 下，已排除）
 
 - [ ] **Step 3: 跑测试确认仍绿**
 
