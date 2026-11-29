@@ -23,7 +23,7 @@
 
 - 提交前跑全部测试并确保全绿：
   ```bash
-  for t in tests/t0*.sh; do bash "$t" || exit 1; done
+  for t in tests/t[0-9]*.sh; do bash "$t" || exit 1; done
   ```
 - 新增 / 修改组件遵循 TDD：**先写会失败的测试，再写实现**。
 
