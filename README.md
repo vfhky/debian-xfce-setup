@@ -15,6 +15,7 @@ Debian 13 (trixie) + XFCE 桌面重装后的一键初始化脚本集合（组件
 | `components/helpers/init-nvidia-driver.sh` | 闭源 NVIDIA 驱动安装（由 `50-nvidia` 组件调用，也可单独跑）。 |
 | `init-system.sh` | 向后兼容 shim，转发到 `init.sh`。 |
 | `claude/CLAUDE.md` | 全局 Claude 协作约定（唯一真相源）；`claude-md` 组件 copy 到 `~/.claude/CLAUDE.md`。 |
+| `vim/vimrc` | 用户级 vim 配置（SSOT）；`vim` 组件 copy 到 `~/.vimrc`。 |
 
 ## 目录职责（charter）
 

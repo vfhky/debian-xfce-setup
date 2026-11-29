@@ -8,8 +8,8 @@ asrt(){ if [ "$2" = 0 ]; then echo "ok: $1"; else echo "FAIL: $1"; fail=1; fi; }
 has(){ [[ "$1" == *"$2"* ]]; }
 
 # SSOT 源文件存在，且禁用鼠标（拖选不进 Visual）
-asrt "vimrc 存在" $([ -f vimrc ]; echo $?)
-grep -q '^set mouse=$' vimrc; asrt "vimrc 禁用 vim 鼠标" $?
+asrt "vim/vimrc 存在" $([ -f vim/vimrc ]; echo $?)
+grep -q '^set mouse=$' vim/vimrc; asrt "vimrc 禁用 vim 鼠标" $?
 
 # 组件语法
 bash -n components/63-vim.sh; asrt "63-vim 语法" $?
