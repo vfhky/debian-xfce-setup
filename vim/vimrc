@@ -1,4 +1,5 @@
-colo desert								"设置主题方案
+set background=dark
+colo solarized							"设置主题方案（柔和；改浅色用 set background=light）
 "colo darkblue
 set shortmess=atI							"不显示欢迎界面
 set helplang=cn								"帮助中文支持
